@@ -19,6 +19,18 @@ test('global coverage includes security, corporate results and geopolitics witho
  assert.ok(MARKET_NEWS_SOURCES.length>=9);
 });
 
+test('financial coverage retains released economic data and crypto regulation with publisher-specific finance feeds',()=>{
+ assert.equal(impactTopic('Japan exports surge 20.5%, beating estimates on robust chip shipments','cnbc-economy'),'macro');
+ assert.equal(impactTopic('US GDP growth slows in latest report','cnbc-economy'),'macro');
+ assert.equal(impactTopic('SEC approves new spot crypto ETF','cnbc-finance'),'corporate');
+ assert.equal(impactTopic('Company reveals a new red logo','cnbc-earnings'),null);
+ assert.equal(impactTopic('Myanmar committed genocide against Rohingya minority, top UN court rules','bbc-world'),null);
+ for(const id of ['cnbc-finance','cnbc-economy','cnbc-earnings']){
+  const feed=MARKET_NEWS_SOURCES.find(s=>s.id===id);
+  assert.equal(feed.host,'www.cnbc.com');assert.ok(feed.url.startsWith('https://www.cnbc.com/'));assert.equal(feed.official,false);
+ }
+});
+
 test('distinct same-day corporate events survive grouping; duplicate URLs do not erase unrelated companies',()=>{
  const rows=normalizeImpactItems([item('Amazon earnings fall short','amzn'),item('Alphabet earnings decline','googl'),{...item('Amazon earnings fall short','amzn'),link:'https://www.cnbc.com/amzn?utm_source=rss'}],source,now);
  const selected=selectImpactAlerts(rows,now);assert.equal(selected.length,2);assert.ok(selected.some(a=>a.explicitAssets.includes('AMZN')));assert.ok(selected.some(a=>a.explicitAssets.includes('GOOGL')));

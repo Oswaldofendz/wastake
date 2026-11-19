@@ -3,7 +3,7 @@ import {useTranslation} from 'react-i18next';
 import {fetchMarketImpactAlerts} from '../services/api.js';
 import {useNewsTitles} from '../hooks/useNewsTitles.js';
 import {visibleMarketAlerts,tickerMarketAlerts,tickerDuration} from '../utils/marketImpact.js';
-import {homeBreakingAlerts,marketStoryEligible} from '../utils/homeDiscovery.js';
+import {homeBreakingAlerts,homeStoryGroup} from '../utils/homeDiscovery.js';
 
 const STORAGE='wastake-impact-dismissed-v1';
 export function MarketImpactAlert({hideWhenEmpty=false,home=false,onAlertsChange}){
@@ -33,7 +33,7 @@ export function MarketImpactAlert({hideWhenEmpty=false,home=false,onAlertsChange
   },[attempt]);
   const hide=id=>{const next=[...dismissed,id].slice(-50);setDismissed(next);try{sessionStorage.setItem(STORAGE,JSON.stringify(next));}catch{/* Session state is sufficient without storage. */}};
   const available=visibleMarketAlerts(data,dismissed,clock);
-  const candidates=home?available.filter(marketStoryEligible):hideWhenEmpty?homeBreakingAlerts(available,clock):available;
+  const candidates=home?available.filter(homeStoryGroup):hideWhenEmpty?homeBreakingAlerts(available,clock):available;
   const alerts=tickerMarketAlerts(candidates),all=visibleMarketAlerts(data,[],clock),partial=error||data?.status==='partial'||data?.status==='unavailable';
   const localizedTitle=useNewsTitles(alerts,i18n.language,12);
   const alertSignature=alerts.map(a=>a.url).join('|');

@@ -46,7 +46,7 @@ export function selectImpactAlerts(items,now=Date.now()){
     if(seen.has(key))continue;seen.add(key);
     result.push({...item,id:crypto.createHash('sha256').update(JSON.stringify([item.eventKey,item.title,item.decision])).digest('hex').slice(0,20),assets:item.assets??newsReferences(item.title,item.snippet??'',item.topic).assets});
   }
-  return result.slice(0,40);
+  return result.slice(0,80);
 }
 function rate(value){
   const s=value.trim().replace(/[–—‑]/g,'-'),mixed=s.match(/^(\d+)\s*[- ]\s*(\d)\/(\d)$/),fraction=s.match(/^(\d*)\s*([¼½¾])$/),simple=s.match(/^(\d)\/(\d)$/);

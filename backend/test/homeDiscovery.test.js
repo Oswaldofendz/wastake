@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {homeAssets,homeStories,nextCalendarEvents,initialPage,safeSource,homeBreakingAlerts,marketStoryEligible} from '../../frontend/src/utils/homeDiscovery.js';
+import {homeAssets,homeStories,homeStoryGroup,nextCalendarEvents,initialPage,safeSource,homeBreakingAlerts,marketStoryEligible} from '../../frontend/src/utils/homeDiscovery.js';
 import {marketLeaders} from '../../frontend/src/utils/discoveryHighlights.js';
 import {homeCopy} from '../../frontend/src/i18n/homeCopy.js';
 import {visibleMarketAlerts,tickerMarketAlerts} from '../../frontend/src/utils/marketImpact.js';
@@ -25,8 +25,34 @@ test('home reporting rejects unsafe, future and expired stories and suppresses t
   const story=(id,hours,extra={})=>({title:id,link:'https://example.test/'+id,pubDate:new Date(now-hours*3600000).toISOString(),category:'macro',priority:70,...extra});
   const news=[story('old',48,{priority:100}),story('current',2),story('duplicate',1,{eventId:'one'}),story('another coverage',1,{eventId:'one'}),story('future',-1),story('expired',73),story('unsafe',1,{link:'javascript:alert(1)'}),story('unrelated',1,{category:'sports'}),story('ticker',1)];
   const result=homeStories(news,now,['https://example.test/ticker'],10);
-  assert.deepEqual(result.map(a=>a.title),['duplicate','current','old']);
+  assert.deepEqual(result.map(a=>a.title),['duplicate','current']);
   assert.equal(safeSource('data:text/html,anything'),null);
+});
+
+test('home news offers six diverse financial reports, keeps ticker stories and supports topic filters',()=>{
+  const story=(title,category,source='One',priority=70)=>({title,category,source,priority,link:'https://example.test/'+encodeURIComponent(title),pubDate:new Date(now-3600000).toISOString()});
+  const stocks=Array.from({length:7},(_,i)=>story('Company '+i+' earnings released','corporate','One',90-i));
+  const crypto=story('Bitcoin exchange receives approval','corporate','Two');
+  const macro=story('GDP growth slows in the latest report','macro','Three');
+  const market=story('Gold rises as bond yields fall','market_moves','Four');
+  const rows=[...stocks,crypto,macro,market,story('Leaders hold talks about war','geopolitics','World',99),story('Buy these stocks next week','corporate','One',99)];
+  rows.at(-1).reportType='outlook';
+  const result=homeStories(rows,now);
+  assert.equal(result.length,6);
+  assert.deepEqual(new Set(result.map(homeStoryGroup)),new Set(['stock','crypto','macro','markets']));
+  assert.ok(result.includes(crypto));
+  assert.equal(result.filter(a=>a.source==='One').length,3);
+  assert.equal(homeStories(rows,now,[],12).length,10);
+  assert.deepEqual(homeStories(rows,now,[],12,'crypto'),[crypto]);
+  assert.equal(homeStoryGroup(story('War disrupts oil shipping and drives energy prices higher','geopolitics')),'macro');
+  assert.equal(homeStoryGroup(story('Leaders hold talks about war','geopolitics')),null);
+  assert.equal(homeStoryGroup(story('Anthropic gains after IPO','corporate','CoinDesk')),'stock');
+});
+
+test('home news rejects duplicate tracking links, repeats, exact 24-hour expiry and missing dates',()=>{
+  const article={title:'Company reports earnings',category:'corporate',source:'One',link:'https://example.test/story',pubDate:new Date(now-1000).toISOString()};
+  const rows=[article,{...article,title:'An alternate headline',link:article.link+'?utm_source=rss'}, {...article,link:'https://example.test/duplicate'}, {...article,title:'Expired',link:'https://example.test/old',pubDate:new Date(now-86400000).toISOString()},{...article,title:'Undated',link:'https://example.test/no-date',pubDate:null}];
+  assert.deepEqual(homeStories(rows,now),[article]);
 });
 test('next events retain real dates, do not invent a release time, and exclude published releases',()=>{
   const events=[{title:'Past',scheduledAt:'2026-11-08T11:00:00Z'},{title:'Dated only',date:'2026-11-09'},{title:'Upcoming',scheduledAt:'2026-11-08T18:00:00Z'},{title:'Missing date'},{title:'Upcoming',scheduledAt:'2026-11-08T18:00:00Z'},{title:'Yesterday',date:'2026-11-07'}];

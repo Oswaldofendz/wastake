@@ -5,6 +5,9 @@ export const MARKET_NEWS_SOURCES=[
  {id:'cnbc',name:'CNBC Markets',host:'www.cnbc.com',url:'https://www.cnbc.com/id/100003114/device/rss/rss.html',official:false},
  {id:'cnbc-world',name:'CNBC World',host:'www.cnbc.com',url:'https://www.cnbc.com/id/100727362/device/rss/rss.html',official:false},
  {id:'cnbc-tech',name:'CNBC Technology',host:'www.cnbc.com',url:'https://www.cnbc.com/id/19854910/device/rss/rss.html',official:false},
+ {id:'cnbc-finance',name:'CNBC Finance',host:'www.cnbc.com',url:'https://www.cnbc.com/id/10000664/device/rss/rss.html',official:false},
+ {id:'cnbc-economy',name:'CNBC Economy',host:'www.cnbc.com',url:'https://www.cnbc.com/id/20910258/device/rss/rss.html',official:false},
+ {id:'cnbc-earnings',name:'CNBC Earnings',host:'www.cnbc.com',url:'https://www.cnbc.com/id/15839135/device/rss/rss.html',official:false},
  {id:'coindesk',name:'CoinDesk',host:'www.coindesk.com',url:'https://www.coindesk.com/arc/outboundfeeds/rss/',official:false},
  {id:'cointelegraph',name:'CoinTelegraph',host:'cointelegraph.com',url:'https://cointelegraph.com/rss',official:false},
  {id:'bbc-world',name:'BBC World',hosts:['www.bbc.co.uk','www.bbc.com'],url:'https://feeds.bbci.co.uk/news/world/rss.xml',official:false},
@@ -15,7 +18,9 @@ export function broadNewsTopic(title,snippet=''){
  const q=cleanNews(title),body=q+' '+cleanNews(snippet);
  if(/\b(hack(?:ed|ers?)?|cyberattack|security (?:breach|incident|issue)|stolen|crypto theft|exploit|ransomware)\b/i.test(q))return 'security';
  if(/\b(war|wars|missiles?|airstrikes?|ceasefire|sanctions?|invasion|military|strikes? on|drone attack|russian strikes|blockade)\b/i.test(q))return 'geopolitics';
- if(/\b(earnings|revenue|profit|cash flow|results|guidance|capex|layoffs?|merger|acquisition|antitrust|bankruptcy|IPO)\b/i.test(q))return 'corporate';
+ if(/\b(earnings|revenue|profit|cash flow|results|guidance|capex|layoffs?|merger|acquisition|antitrust|bankruptcy|IPO|stock market debut|initial public offering)\b/i.test(q))return 'corporate';
+ if(/\b(GDP|gross domestic product|retail sales|industrial production|consumer confidence|trade deficit|exports?|imports?|central bank|Fed minutes|FOMC minutes)\b/i.test(q)&&/\b(report\w*|show\w*|ris\w*|rose|fell|fall\w*|drop\w*|surge\w*|grow\w*|grew|shrink\w*|slows?|accelerat\w*|expand\w*|contract\w*|beat\w*|miss\w*|released?)\b/i.test(q))return 'macro';
+ if(/\b(SEC|CFTC|ETF|dividend|buyback|tokens?|tokenized|blockchain|stablecoins?|crypto\w*|securities|banking)\b/i.test(q)&&/\b(approv\w*|reject\w*|rul\w*|su(?:es|ed)|settle\w*|launch\w*|adopt\w*|raise[sd]?|funding|buyback|dividend|inflows?|outflows?)\b/i.test(q))return 'corporate';
  if(/\b(stocks?|shares?|markets?|yields?|bonds?|oil|gold|bitcoin|crypto|nasdaq|s&p|dollar|tariffs?|trade deal)\b/i.test(q)&&/\b(sell.?off|plung\w*|tumbles?|falls?|drops?|rises?|surges?|rall\w*|slides?|slumps?|record|jump\w*|halt|crash|cut|deal|tariffs?|spending|inflation)\b/i.test(body))return 'market_moves';
  return null;
 }
@@ -28,7 +33,7 @@ export function newsReferences(title,snippet,topic){
  return {explicitAssets:explicit,assets:[...new Set([...explicit,...category])].slice(0,7)};
 }
 export function preliminaryNewsPriority(topic,title,official,published,now){
- const base=({fed_decision:82,ecb_decision:80,fed_minutes:66,inflation:78,employment:74,emergency:84,security:80,geopolitics:76,corporate:64,market_moves:58})[topic]??45;
+ const base=({fed_decision:82,ecb_decision:80,fed_minutes:66,inflation:78,employment:74,emergency:84,macro:68,security:80,geopolitics:76,corporate:64,market_moves:58})[topic]??45;
  const major=/\b(billion|bankruptcy|trading halt|largest|emergency|record|plung\w*|missile|nuclear|ceasefire)\b/i.test(title)?8:0;
  const opinion=/\b(troll|jokes?|price predictions?|analysts? (?:say|urge)|should you|how to|best|could|might|may|preview|what to watch|expected|forecasts?)\b/i.test(title)?16:0;
  const recent=now-published<2*3600000?8:now-published<6*3600000?4:0;

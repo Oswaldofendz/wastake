@@ -39,18 +39,36 @@ export function homeBreakingAlerts(alerts=[],now=Date.now()) {
   return alerts.filter(a=>marketStoryEligible(a)&&(a.priority??0)>=85&&Date.parse(a.publishedAt)<=now&&now-Date.parse(a.publishedAt)<=6*3600000);
 }
 
-export function homeStories(news=[],now=Date.now(),excluded=[],limit=2) {
-  const seen=new Set(),omit=new Set(excluded);
-  return [...news].filter(a=>{
-    const stamp=Date.parse(a.pubDate),url=safeSource(a.link),key=a.eventId??a.clusterId??String(a.title??'').trim().toLowerCase();
-    const category=a.marketCategory??a.category;
-    if(!url||!key||omit.has(url)||!Number.isFinite(stamp)||stamp>now||now-stamp>72*3600000||!marketStoryEligible(a)||!['security','geopolitics','corporate','macro','market_moves'].includes(category)||seen.has(key))return false;
-    seen.add(key);return true;
+export function homeStoryGroup(article={}) {
+  const category=article.marketCategory??article.category,text=[article.title,article.snippet].filter(Boolean).join(' ');
+  if(!marketStoryEligible(article)||!['security','geopolitics','corporate','macro','market_moves'].includes(category))return null;
+  // General world news needs an explicit economic link before occupying this feed.
+  if(category==='geopolitics'&&!/\b(oil|crude|gas|energy|gold|trade|tariffs?|sanctions?|shipping|supply chain|inflation|stocks?|markets?|bonds?|currency|financial|econom\w*)\b/i.test(text))return null;
+  if(/\b(bitcoin|BTC|ethereum|ETH|solana|XRP|BNB|binance|coinbase|crypto\w*|stablecoins?|blockchain|tokens?|tokenized|DeFi)\b/i.test(text))return 'crypto';
+  if(category==='corporate')return 'stock';
+  return category==='macro'||category==='geopolitics'?'macro':'markets';
+}
+
+export function homeStories(news=[],now=Date.now(),excluded=[],limit=6,group='all') {
+  const seen=new Set(),urls=new Set(),omit=new Set(excluded);
+  const candidates=[...news].filter(a=>{
+    const stamp=Date.parse(a.pubDate),url=safeSource(a.link),kind=homeStoryGroup(a);
+    const key=a.eventId??a.clusterId??String(a.title??'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+    if(!url||!key||omit.has(url)||!Number.isFinite(stamp)||stamp>now||now-stamp>=86400000||a.reportType==='outlook'||!kind||(group!=='all'&&kind!==group))return false;
+    const canonical=new URL(url);canonical.hash='';for(const name of [...canonical.searchParams.keys()])if(/^utm_|^(fbclid|gclid)$/i.test(name))canonical.searchParams.delete(name);
+    if(seen.has(key)||urls.has(canonical.href))return false;
+    seen.add(key);urls.add(canonical.href);return true;
   }).sort((a,b)=>{
-    // Current-day reporting precedes older material; priority is magnitude, not tone.
-    const recent=a=>now-Date.parse(a.pubDate)<=86400000?1:0;
+    const recent=a=>now-Date.parse(a.pubDate)<=6*3600000?1:0;
     return recent(b)-recent(a)||(b.priority??0)-(a.priority??0)||Date.parse(b.pubDate)-Date.parse(a.pubDate);
-  }).slice(0,limit);
+  });
+  // Start with distinct subjects, then limit source concentration when alternatives exist.
+  const chosen=[],groups=new Set(),sources=new Map();
+  const add=a=>{chosen.push(a);groups.add(homeStoryGroup(a));sources.set(a.source,(sources.get(a.source)??0)+1);};
+  for(const article of candidates)if(chosen.length<limit&&!groups.has(homeStoryGroup(article)))add(article);
+  for(const article of candidates)if(chosen.length<limit&&!chosen.includes(article)&&(sources.get(article.source)??0)<2)add(article);
+  for(const article of candidates)if(chosen.length<limit&&!chosen.includes(article))add(article);
+  return chosen;
 }
 
 export function nextCalendarEvents(events=[],now=Date.now(),limit=2) {

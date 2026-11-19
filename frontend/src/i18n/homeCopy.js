@@ -1,4 +1,13 @@
 const rows={
+ home_news_scope:['Últimas 24 horas · empresas, cripto y economía · actualización cada minuto','Last 24 hours · companies, crypto and the economy · refreshed every minute','Últimas 24 horas · empresas, cripto e economia · atualização a cada minuto'],
+ home_news_filter:['Filtrar noticias por tema','Filter news by topic','Filtrar notícias por tema'],
+ home_news_group_all:['Todas','All','Todas'],
+ home_news_group_stock:['🏢 Empresas','🏢 Companies','🏢 Empresas'],
+ home_news_group_crypto:['₿ Cripto','₿ Crypto','₿ Cripto'],
+ home_news_group_macro:['🌍 Economía','🌍 Economy','🌍 Economia'],
+ home_news_group_markets:['📈 Mercados','📈 Markets','📈 Mercados'],
+ home_news_more:['Ver más titulares','Show more headlines','Ver mais títulos'],
+ home_news_less:['Mostrar menos','Show less','Mostrar menos'],
  alberto_question_futures:["⚡ ¿Cómo estudio un futuro?", "⚡ How do I study a future?", "⚡ Como analiso um futuro?"],
  alberto_mobile:["Pregunta a Alberto", "Ask Alberto", "Pergunta ao Alberto"],
  home_pulse_cap_sample:["Capitalización cripto del catálogo", "Catalogue crypto market cap", "Capitalização cripto do catálogo"],

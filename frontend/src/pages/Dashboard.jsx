@@ -1,4 +1,4 @@
-import {useCallback,useEffect,useMemo,useState} from 'react';
+import {useEffect,useMemo,useState} from 'react';
 import {useTranslation} from 'react-i18next';
 import {AssetSearch} from '../components/AssetSearch.jsx';
 import {AssetLogo} from '../components/AssetLogo.jsx';
@@ -11,7 +11,7 @@ import {useNewsTitles} from '../hooks/useNewsTitles.js';
 import {useHomeQuotes} from '../hooks/useHomeQuotes.js';
 import {fetchCalendar,fetchGlobalNews} from '../services/api.js';
 import {cachedPublicNews} from '../utils/publicNewsCache.js';
-import {homeAssets,homeStories,nextCalendarEvents,safeSource} from '../utils/homeDiscovery.js';
+import {homeAssets,homeStories,homeStoryGroup,nextCalendarEvents,safeSource} from '../utils/homeDiscovery.js';
 import {calendarTitle} from '../utils/calendar.js';
 import {displayPriceUnit,formatQuote} from '../utils/panoramaAnalysis.js';
 import '../home.css';
@@ -27,15 +27,16 @@ function homeCalendarLink() {
   return window.location.pathname+(params.size?'?'+params:'')+'#markets';
 }
 
-function HomeContext({excluded,calendarLink}) {
+function HomeContext({calendarLink}) {
   const {t,i18n}=useTranslation(),lang=i18n.language.split('-')[0];
+  const [newsGroup,setNewsGroup]=useState('all'),[expandedNews,setExpandedNews]=useState(false);
   const [news,setNews]=useState(()=>cachedPublicNews({id:'global'},'market',lang)),[calendar,setCalendar]=useState(null),[newsError,setNewsError]=useState(false),[calendarError,setCalendarError]=useState(false),[newsLoading,setNewsLoading]=useState(true),[calendarLoading,setCalendarLoading]=useState(true);
   useEffect(()=>{
     let active=true,running=false;
     setNews(cachedPublicNews({id:'global'},'market',lang));setNewsError(false);setNewsLoading(true);
     const read=async()=>{
       if(running||document.visibilityState==='hidden')return;running=true;
-      try{const result=await fetchGlobalNews(lang,'snapshot');if(active){setNews(previous=>result.sourceStatus==='unavailable'&&!result.news?.length?previous:result);setNewsError(result.sourceStatus==='unavailable');}}
+      try{const result=await fetchGlobalNews(lang,'headlines');if(active){setNews(previous=>result.sourceStatus==='unavailable'&&!result.news?.length?previous:result);setNewsError(result.sourceStatus==='unavailable');}}
       catch{if(active)setNewsError(true);}finally{running=false;if(active)setNewsLoading(false);}
     };
     void read();const timer=setInterval(read,60000),visible=()=>{if(document.visibilityState==='visible')void read();};document.addEventListener('visibilitychange',visible);
@@ -47,21 +48,25 @@ function HomeContext({excluded,calendarLink}) {
     void read();const timer=setInterval(read,300000),visible=()=>{if(document.visibilityState==='visible')void read();};document.addEventListener('visibilitychange',visible);
     return()=>{active=false;clearInterval(timer);document.removeEventListener('visibilitychange',visible);};
   },[]);
-  const articles=homeStories(news?.news??[],Date.now(),excluded),titleFor=useNewsTitles(articles,lang,2),events=nextCalendarEvents(Array.isArray(calendar)?calendar:calendar?.events??[]);
+  const candidates=homeStories(news?.news??[],Date.now(),[],24,newsGroup),articles=candidates.slice(0,expandedNews?12:6),titleFor=useNewsTitles(articles,lang,12),events=nextCalendarEvents(Array.isArray(calendar)?calendar:calendar?.events??[]);
   const date=value=>stamp(value)?.toLocaleString(i18n.language,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})??'—';
   const fallback=calendar?.source==='fallback';
   return <section className="home-context" aria-labelledby="home-context-title">
     <div className="home-section-title"><h2 id="home-context-title"><span aria-hidden="true">📰</span>{t('home_news')}</h2><a className="home-text-link" href="#fundamentals">{t('home_news_all')} ↗</a></div>
-    <div className="home-context-grid"><div className="home-news-list">
+    <p className="home-news-scope">{t('home_news_scope')}</p>
+    <div className="home-news-filters" role="group" aria-label={t('home_news_filter')}>
+      {['all','stock','crypto','macro','markets'].map(key=><button key={key} type="button" aria-pressed={newsGroup===key} aria-controls="home-news-feed" onClick={()=>{setNewsGroup(key);setExpandedNews(false);}}>{t('home_news_group_'+key)}</button>)}
+    </div>
+    <div className="home-context-grid"><div><div id="home-news-feed" className="home-news-list" aria-live="polite" aria-busy={newsLoading}>
       {newsError&&<p className="home-notice" role="status">{t('home_news_error')}</p>}
       {!articles.length&&!newsError&&<p className="home-empty" role="status">{t(newsLoading?'loading':'home_news_empty')}</p>}
       {articles.map(article=><article className="home-story" key={article.link}>
-        <p className="home-story-meta"><span className="home-chip">{t('world_'+(article.marketCategory??article.category))}</span><span translate="no">{article.source}</span><time dateTime={article.pubDate}>{date(article.pubDate)}</time></p>
+        <p className="home-story-meta"><span className="home-chip">{t('home_news_group_'+homeStoryGroup(article))}</span><span translate="no">{article.source}</span><time dateTime={article.pubDate}>{date(article.pubDate)}</time></p>
         <h3><a href={safeSource(article.link)} target="_blank" rel="noopener noreferrer">{titleFor(article)} ↗</a></h3>
         {lang!=='en'&&titleFor(article)===article.title&&<p className="home-caption">{t('home_news_original')}</p>}
         {article.analysisProvider&&article.summary?<p className="home-story-summary">{article.summary}</p>:<p className="home-caption">{t('home_news_preliminary')}</p>}
       </article>)}
-    </div><aside className="home-agenda" aria-label={t('home_agenda')}><span className="home-agenda-icon" aria-hidden="true">📅</span><h3>{t('home_agenda')}</h3>
+    </div>{candidates.length>6&&<button type="button" className="home-news-more" aria-expanded={expandedNews} aria-controls="home-news-feed" onClick={()=>setExpandedNews(value=>!value)}>{t(expandedNews?'home_news_less':'home_news_more')} {expandedNews?'↑':'↓'}</button>}</div><aside className="home-agenda" aria-label={t('home_agenda')}><span className="home-agenda-icon" aria-hidden="true">📅</span><h3>{t('home_agenda')}</h3>
       {calendarError&&<p role="status" className="home-notice">{t('home_agenda_error')}</p>}
       {fallback&&<p className="home-caption">{t('home_calendar_reference')}</p>}
       {!events.length&&!calendarError&&<p role="status" className="home-caption">{t(calendarLoading?'loading':'home_agenda_empty')}</p>}
@@ -72,15 +77,14 @@ function HomeContext({excluded,calendarLink}) {
 }
 
 export function Dashboard({marketData,onSimple}) {
-  const {t,i18n}=useTranslation(),[type,setType]=useState('all'),[,chooseAsset]=useAssetRoute(null,marketData.allAssets),[excluded,setExcluded]=useState([]);
-  const onAlerts=useCallback(alerts=>setExcluded(alerts.map(a=>a.url)),[]);
+  const {t,i18n}=useTranslation(),[type,setType]=useState('all'),[,chooseAsset]=useAssetRoute(null,marketData.allAssets);
   const openAsset=asset=>{chooseAsset(asset);window.location.hash='panorama';};
   const calendarLink = homeCalendarLink();
   const selectedRows=useMemo(()=>homeAssets(marketData.allAssets,type),[marketData.allAssets,type]);
   const rows=useHomeQuotes(selectedRows,marketData.lastUpdated?.getTime());
   const date=value=>stamp(value)?.toLocaleString(i18n.language,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})??t('home_date_missing');
   return <main className="home-page">
-    <MarketImpactAlert home onAlertsChange={onAlerts}/>
+    <MarketImpactAlert home/>
     <HomePulse assets={marketData.allAssets} onSelect={openAsset} onSimple={onSimple} assistant={<HomeAssistant assets={marketData.allAssets} onSelect={openAsset}/>}>
       <div className="home-search">
         <AssetSearch catalogueAssets={marketData.allAssets} onSelect={openAsset}/>
@@ -93,7 +97,7 @@ export function Dashboard({marketData,onSimple}) {
       </div>
     </HomePulse>
     <MarketLeaders home marketData={marketData} onSelect={openAsset}/>
-    <HomeContext excluded={excluded} calendarLink={calendarLink}/>
+    <HomeContext calendarLink={calendarLink}/>
     <details id="home-market-assets" className="home-market">
       <summary><span>🧭 {t('home_table_expand')}</span><span aria-hidden="true">⌄</span></summary>
       <div className="home-market-content">
