@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {homeAssets,homeStories,nextCalendarEvents,initialPage,safeSource,homeBreakingAlerts,marketStoryEligible} from '../../frontend/src/utils/homeDiscovery.js';
 import {marketLeaders} from '../../frontend/src/utils/discoveryHighlights.js';
 import {homeCopy} from '../../frontend/src/i18n/homeCopy.js';
+import {visibleMarketAlerts,tickerMarketAlerts} from '../../frontend/src/utils/marketImpact.js';
 
 const now=Date.parse('2026-11-08T12:00:00Z');
 test('company rankings represent issuers once without summing their share-class caps',()=>{
@@ -38,6 +39,17 @@ test('breaking news requires a recent material event and generic personal-data h
   const financial={...base,title:'Crypto exchange halts withdrawals after wallet breach'};
   assert.equal(marketStoryEligible(personal),false);assert.equal(marketStoryEligible(financial),true);
   assert.deepEqual(homeBreakingAlerts([personal,financial,{...financial,priority:70},{...financial,publishedAt:new Date(now-7*3600000).toISOString()}],now),[financial]);
+});
+test('home news ticker retains financial reporting outside the breaking-news threshold',()=>{
+  const article={id:'published',url:'https://example.test/market-report',title:'Crypto exchange publishes security update',
+    category:'security',priority:76,publishedAt:new Date(now-8*3600000).toISOString(),
+    expiresAt:new Date(now+16*3600000).toISOString(),reportType:'reported'};
+  const preview={...article,id:'preview',reportType:'outlook'};
+  const expired={...article,id:'expired',expiresAt:new Date(now-1000).toISOString()};
+  const unrelated={...article,id:'unrelated',title:'Hackers leak personal data',explicitAssets:[]};
+  const eligible=visibleMarketAlerts({alerts:[article,preview,expired,unrelated]},[],now).filter(marketStoryEligible);
+  assert.deepEqual(homeBreakingAlerts(eligible,now),[]);
+  assert.deepEqual(tickerMarketAlerts(eligible).map(a=>a.id),['published']);
 });
 test('old dashboard deep links open the asset dossier while home and specialist routes keep their purpose',()=>{
   assert.equal(initialPage('#dashboard','?inspect=WMT&kind=stock&from=entry'),'panorama');

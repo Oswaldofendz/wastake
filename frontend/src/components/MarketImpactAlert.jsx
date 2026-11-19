@@ -3,10 +3,10 @@ import {useTranslation} from 'react-i18next';
 import {fetchMarketImpactAlerts} from '../services/api.js';
 import {useNewsTitles} from '../hooks/useNewsTitles.js';
 import {visibleMarketAlerts,tickerMarketAlerts,tickerDuration} from '../utils/marketImpact.js';
-import {homeBreakingAlerts} from '../utils/homeDiscovery.js';
+import {homeBreakingAlerts,marketStoryEligible} from '../utils/homeDiscovery.js';
 
 const STORAGE='wastake-impact-dismissed-v1';
-export function MarketImpactAlert({hideWhenEmpty=false,onAlertsChange}){
+export function MarketImpactAlert({hideWhenEmpty=false,home=false,onAlertsChange}){
   const {t,i18n}=useTranslation(),[data,setData]=useState(null),[error,setError]=useState(false),[loading,setLoading]=useState(false),[attempt,setAttempt]=useState(0),[clock,setClock]=useState(Date.now),[detailsOpen,setDetailsOpen]=useState(false),[pauseOverride,setPauseOverride]=useState(null);
   const [speed,setSpeed]=useState('fast'),[duration,setDuration]=useState(20);const sequenceRef=useRef(null);
   const [reducedMotion,setReducedMotion]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -33,7 +33,8 @@ export function MarketImpactAlert({hideWhenEmpty=false,onAlertsChange}){
   },[attempt]);
   const hide=id=>{const next=[...dismissed,id].slice(-50);setDismissed(next);try{sessionStorage.setItem(STORAGE,JSON.stringify(next));}catch{/* Session state is sufficient without storage. */}};
   const available=visibleMarketAlerts(data,dismissed,clock);
-  const alerts=tickerMarketAlerts(hideWhenEmpty?homeBreakingAlerts(available,clock):available),all=visibleMarketAlerts(data,[],clock),partial=error||data?.status==='partial'||data?.status==='unavailable';
+  const candidates=home?available.filter(marketStoryEligible):hideWhenEmpty?homeBreakingAlerts(available,clock):available;
+  const alerts=tickerMarketAlerts(candidates),all=visibleMarketAlerts(data,[],clock),partial=error||data?.status==='partial'||data?.status==='unavailable';
   const localizedTitle=useNewsTitles(alerts,i18n.language,12);
   const alertSignature=alerts.map(a=>a.url).join('|');
   useEffect(()=>{onAlertsChange?.(alerts);},[alertSignature,onAlertsChange]);
@@ -54,7 +55,7 @@ export function MarketImpactAlert({hideWhenEmpty=false,onAlertsChange}){
   </section>;
   if(hideWhenEmpty&&!alerts.length&&!detailsOpen)return null;
   return <><section className={`impact-ticker ${reducedMotion&&paused?'is-static':''} ${alerts.length?'has-news':''}`} aria-label={t('impact_title')}>
-    <a className="impact-ticker-label" href={detailsLink()} title={t('world_full')}><span aria-hidden="true">{alerts.length?'🚨':'🛰️'}</span> {t('impact_ticker_title')}</a>
+    <a className="impact-ticker-label" href={detailsLink()} title={t('world_full')}><span aria-hidden="true">{alerts.length?'🗞️':'🛰️'}</span> {t(home?'impact_ticker_market':'impact_ticker_title')}</a>
     <div className="impact-ticker-window"><div style={{animationDuration:`${duration}s`}} className={`impact-ticker-track ${paused||!alerts.length?'is-paused':''}`}>
       <div ref={sequenceRef} className="impact-ticker-sequence">{alerts.length?alerts.map(item=><a key={item.id} href={detailsLink()}><strong>{title(item)}</strong><span className="ticker-source" translate="no">{item.source}</span><time dateTime={item.publishedAt}>{date(item.publishedAt)}</time><span aria-hidden="true">◆</span></a>):<span className="ticker-status">{t(!data?(error?'impact_unknown':'impact_loading'):all.length?'impact_hidden':partial?'impact_unknown':'impact_empty')}</span>}</div>
       {alerts.length>0&&<div className="impact-ticker-sequence" aria-hidden="true">{alerts.map(item=><span key={item.id}><strong>{title(item)}</strong><span className="ticker-source" translate="no">{item.source}</span><span>{date(item.publishedAt)}</span><span>◆</span></span>)}</div>}
