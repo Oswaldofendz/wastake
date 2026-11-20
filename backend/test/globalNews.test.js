@@ -50,6 +50,13 @@ test('the ticker balances categories, excludes outlooks and retains the same mea
  assert.equal(tickerDuration(1640,82),20);assert.equal(tickerDuration(3280,82),40);assert.ok(tickerDuration(1640,82)<tickerDuration(1640,45));
 });
 
+test('ticker reading speed remains 32 pixels per second for long translated sequences',()=>{
+ for(const width of [1640,12000,36000])assert.equal(width/tickerDuration(width),32);
+ assert.ok(tickerDuration(36000)>300);
+ assert.equal(tickerDuration(1640,0),tickerDuration(1640));
+ assert.equal(tickerDuration(NaN),tickerDuration(1640));
+});
+
 test('breaking headlines return before contextual analysis and global snapshots never use a selected asset feed',async()=>{
  let finish;const pending=new Promise(resolve=>{finish=resolve;});let readGlobal=0,readAsset=0;
  const raw=Object.assign(selectImpactAlerts(normalizeImpactItems([item('Binance security breach reported','hack')],source,now),now).map(a=>({...a,marketCategory:a.category,link:a.url,pubDate:a.publishedAt})),{sourceStatus:'ok',sourceCheckedAt:new Date(now).toISOString(),sources:[{name:source.name,status:'ok'}]});

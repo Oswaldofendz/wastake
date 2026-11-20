@@ -64,7 +64,7 @@ function MiniChart({asset,chart,onSelect}) {
   const {t,i18n} = useTranslation();
   const path = chart?.points.map(([x,y],i) => (i ? 'L' : 'M')+x.toFixed(1)+','+y.toFixed(1)).join(' ');
   const date = chart && new Intl.DateTimeFormat(i18n.language,{day:'numeric',month:'short',timeZone:'UTC'}).format(chart.date);
-  return <button className="home-mini-card" type="button" onClick={() => onSelect(asset)} aria-label={t('home_open_asset',{name:asset.name})} aria-describedby={'mini-'+asset.symbol}>
+  return <button className="home-mini-card" data-featured={asset.id} type="button" onClick={() => onSelect(asset)} aria-label={t('home_open_asset',{name:asset.name})} aria-describedby={'mini-'+asset.symbol}>
     <span className="home-mini-heading"><AssetLogo asset={asset} size={24}/><span translate="no"><strong>{asset.symbol}</strong><small>{asset.name}</small></span><span aria-hidden="true" className="home-mini-arrow">↗</span></span>
     <span className="home-mini-price">{chart ? formatQuote(chart.close,displayPriceUnit(asset,chart.currency),i18n.language) : '—'}</span>
     {chart ? <>

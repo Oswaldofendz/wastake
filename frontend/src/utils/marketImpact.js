@@ -12,4 +12,5 @@ export function tickerMarketAlerts(alerts,limit=12){
  for(const item of sorted){if(chosen.length>=limit)break;if(ids.has(item.id))continue;const entity=(item.explicitAssets??[])[0]??item.category??item.topic;if((entities.get(entity)??0)>=3)continue;entities.set(entity,(entities.get(entity)??0)+1);chosen.push(item);ids.add(item.id);}
  return chosen.sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
 }
-export function tickerDuration(width,speed=82){return Math.max(12,Math.min(300,(Number.isFinite(width)&&width>0?width:1640)/speed));}
+// A duration cap would unintentionally accelerate long news sequences.
+export function tickerDuration(width,speed=32){return Math.max(12,(Number.isFinite(width)&&width>0?width:1640)/(Number.isFinite(speed)&&speed>0?speed:32));}

@@ -60,7 +60,7 @@ function HomeContext({calendarLink}) {
     <div className="home-context-grid"><div><div id="home-news-feed" className="home-news-list" aria-live="polite" aria-busy={newsLoading}>
       {newsError&&<p className="home-notice" role="status">{t('home_news_error')}</p>}
       {!articles.length&&!newsError&&<p className="home-empty" role="status">{t(newsLoading?'loading':'home_news_empty')}</p>}
-      {articles.map(article=><article className="home-story" key={article.link}>
+      {articles.map(article=><article className="home-story" data-news-group={homeStoryGroup(article)} key={article.link}>
         <p className="home-story-meta"><span className="home-chip">{t('home_news_group_'+homeStoryGroup(article))}</span><span translate="no">{article.source}</span><time dateTime={article.pubDate}>{date(article.pubDate)}</time></p>
         <h3><a href={safeSource(article.link)} target="_blank" rel="noopener noreferrer">{titleFor(article)} ↗</a></h3>
         {lang!=='en'&&titleFor(article)===article.title&&<p className="home-caption">{t('home_news_original')}</p>}
