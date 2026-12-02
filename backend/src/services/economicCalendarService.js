@@ -94,7 +94,7 @@ export function normalizeFeed(data) {
 
 async function publicGet(url) {
   return (await axios.get(url, { timeout: 7000, maxContentLength: 1_000_000,
-    headers: { 'User-Agent': 'WaStake/1.0 (public economic calendar)', Accept: 'application/json,text/html' } })).data;
+    headers: { 'User-Agent': 'WaCapital/1.0 (public economic calendar)', Accept: 'application/json,text/html' } })).data;
 }
 
 async function refreshCalendar(now) {

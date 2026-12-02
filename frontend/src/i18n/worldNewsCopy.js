@@ -250,9 +250,9 @@ const rows={
   "Rápida"
  ],
  "world_scope": [
-  "La franja reúne reportes de prensa y comunicados; las etiquetas son de WaStake. Abre Fundamentales para leer el contexto.",
-  "The ticker combines publisher reports and official releases; labels are from WaStake. Open Fundamentals for context.",
-  "A faixa reúne relatos de imprensa e comunicados; as etiquetas são da WaStake. Abra Fundamentais para ler o contexto."
+  "La franja reúne reportes de prensa y comunicados; las etiquetas son de WaCapital. Abre Fundamentales para leer el contexto.",
+  "The ticker combines publisher reports and official releases; labels are from WaCapital. Open Fundamentals for context.",
+  "A faixa reúne relatos de imprensa e comunicados; as etiquetas são da WaCapital. Abra Fundamentais para ler o contexto."
  ],
  "world_evidence": [
   "El análisis usa el texto disponible, no confirma todos los hechos y puede ser parcial.",

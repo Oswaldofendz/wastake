@@ -2,7 +2,7 @@ import {getChartSnapshot} from './chartAgentService.js';
 import {getSingleQuote} from './priceService.js';
 
 const kinds = new Set(['stock','crypto','etf','bond','index','forex','commodity']);
-const executionClaim = /\b(?:en wastake (?:puedes|podras) (?:comprar|vender|ejecutar|colocar|enviar)|na wastake (?:podes|pode) (?:comprar|vender|executar|colocar|enviar)|(?:on|in) wastake you can (?:buy|sell|place|execute|submit)|se ejecuta en wastake|desde la seccion de trading)\b/;
+const executionClaim = /\b(?:en (?:wastake|wacapital) (?:puedes|podras) (?:comprar|vender|ejecutar|colocar|enviar)|na (?:wastake|wacapital) (?:podes|pode) (?:comprar|vender|executar|colocar|enviar)|(?:on|in) (?:wastake|wacapital) you can (?:buy|sell|place|execute|submit)|se ejecuta en (?:wastake|wacapital)|desde la seccion de trading)\b/;
 
 export function reviewHomeAssistantReply(raw) {
   if (typeof raw !== 'string') return '';

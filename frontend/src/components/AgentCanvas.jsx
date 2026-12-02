@@ -29,11 +29,11 @@ export const AgentCanvas=forwardRef(function AgentCanvas({snapshot,asset,workspa
      const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml'}));
      try{const image=new Image();image.src=url;await image.decode();ctx.drawImage(image,0,margin,raw.width,raw.height);}finally{URL.revokeObjectURL(url);}
    }
-   ctx.fillStyle='#e2e8f0';ctx.font=`${14*scale}px system-ui`;ctx.fillText(`WaStake · ${asset.symbol} · ${snapshot.interval} · ${compareMode?'%':snapshot.currency??'—'}`,16*scale,26*scale);
+   ctx.fillStyle='#e2e8f0';ctx.font=`${14*scale}px system-ui`;ctx.fillText(`WaCapital · ${asset.symbol} · ${snapshot.interval} · ${compareMode?'%':snapshot.currency??'—'}`,16*scale,26*scale);
    let y=margin+raw.height;
    for(const pane of extra){ctx.font=`${11*scale}px system-ui`;ctx.fillText(pane.label,16*scale,y+17*scale);ctx.drawImage(pane.image,0,y+24*scale);y+=pane.image.height+24*scale;}
    ctx.fillStyle='#94a3b8';ctx.font=`${10*scale}px system-ui`;ctx.fillText(`${snapshot.source} · ${new Date(snapshot.asOf*1000).toISOString()} · ${t('agent_limits')}`,16*scale,canvas.height-16*scale,canvas.width-32*scale);
-   canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.download=`WaStake-${asset.symbol}-${snapshot.interval}.png`;a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);},'image/png');
+   canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.download=`WaCapital-${asset.symbol}-${snapshot.interval}.png`;a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);},'image/png');
  }}),[snapshot,asset,i18n.language,compareMode]);
  const studiesKey=JSON.stringify([workspace.ema,workspace.sma,workspace.rsi,workspace.macd,workspace.volume,workspace.bollinger,workspace.focus,workspace.focusToken,workspace.atr,workspace.adx,workspace.stoch,workspace.obv,workspace.vwap,workspace.cci,workspace.mfi,workspace.williams,workspace.roc,workspace.cmf,workspace.donchian,workspace.keltner]);
  useEffect(()=>{

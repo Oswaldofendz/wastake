@@ -1,3 +1,4 @@
+import { WaLogoFull } from './WaLogo.jsx';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { NotificationBell } from './NotificationBell.jsx';
@@ -80,16 +81,7 @@ export function Navbar({
             className="flex items-center flex-shrink-0 hover:opacity-90 transition-opacity"
             style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}
           >
-            <img
-              src="/logo-completo.png"
-              alt="WaStake"
-              style={{
-                height: '68px',
-                width: 'auto',
-                mixBlendMode: darkMode ? 'lighten' : 'multiply',
-                filter: darkMode ? 'brightness(1.5) contrast(1.1)' : 'invert(1)',
-              }}
-            />
+            <WaLogoFull height={64} className="" />
           </button>
 
           {/* Desktop nav — hidden below lg */}

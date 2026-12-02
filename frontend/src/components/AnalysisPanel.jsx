@@ -57,7 +57,7 @@ const INDICATOR_INFO = {
     description:
       'Mide la volatilidad promedio de las últimas 14 velas calculando el rango verdadero (máximo − mínimo, ajustado por gaps).',
     levels: [
-      { color: 'text-red-400',   label: 'ATR > 5% del precio', desc: 'Rango reciente elevado según la escala orientativa de WaStake; no implica mayor rentabilidad esperada.' },
+      { color: 'text-red-400',   label: 'ATR > 5% del precio', desc: 'Rango reciente elevado según la escala orientativa de WaCapital; no implica mayor rentabilidad esperada.' },
       { color: 'text-amber-400', label: 'ATR > 2% y ≤ 5%', desc: 'Rango intermedio en esta escala; el nivel habitual varía por activo y duración de vela.' },
       { color: 'text-green-400', label: 'ATR ≤ 2%', desc: 'Rango reciente reducido en esta escala; no demuestra acumulación ni ausencia de riesgo.' },
     ],

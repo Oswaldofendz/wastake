@@ -34,7 +34,7 @@ export async function getExchangeCandles(id,interval='1d',preferred='auto'){
   for(const provider of preferred==='auto'?['Kraken','Coinbase']:[preferred]){
    try{
     const kraken=provider==='Kraken',seconds=SECONDS[interval];if(!kraken&&['30m','1w'].includes(interval))continue;
-    const {data}=await axios.get(kraken?'https://api.kraken.com/0/public/OHLC':`https://api.exchange.coinbase.com/products/${pair[1]}/candles`,{params:kraken?{pair:pair[0],interval:seconds/60}:{granularity:interval==='4h'?3600:seconds},timeout:7000,headers:{'User-Agent':'WaStake/1.0'}});
+    const {data}=await axios.get(kraken?'https://api.kraken.com/0/public/OHLC':`https://api.exchange.coinbase.com/products/${pair[1]}/candles`,{params:kraken?{pair:pair[0],interval:seconds/60}:{granularity:interval==='4h'?3600:seconds},timeout:7000,headers:{'User-Agent':'WaCapital/1.0'}});
     let candles=parseExchangeBars(data,provider);
     if(!kraken&&interval==='4h')candles=aggregateHours(candles.slice(-300));
     candles=candles.slice(-(kraken?(interval==='1d'?365:720):300));

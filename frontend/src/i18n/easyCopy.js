@@ -4,14 +4,14 @@ const rows={
  "easy_more":["Mostrar {{count}} más · {{remaining}} restantes","Show {{count}} more · {{remaining}} remaining","Mostrar mais {{count}} · {{remaining}} restantes"],
  "easy_news_scope":["Hasta 5 noticias recientes con vínculo claro con este activo. Te contamos qué pasó y por qué podría importar. Abre la fuente para comprobarlo; la cobertura puede ser incompleta.","Up to 5 recent stories clearly linked to this asset. Learn what happened and why it may matter. Open the source to check; coverage may be incomplete.","Até 5 notícias recentes claramente ligadas a este ativo. Saiba o que aconteceu e por que pode importar. Abra a fonte para confirmar; a cobertura pode ser incompleta."],
  "easy_badge": [
-  "WaStake Fácil",
-  "WaStake Easy",
-  "WaStake Fácil"
+  "WaCapital Fácil",
+  "WaCapital Easy",
+  "WaCapital Fácil"
  ],
  "easy_invite": [
-  "¿Estás empezando? Prueba WaStake Fácil",
-  "New here? Try WaStake Easy",
-  "A começar? Experimente WaStake Fácil"
+  "¿Estás empezando? Prueba WaCapital Fácil",
+  "New here? Try WaCapital Easy",
+  "A começar? Experimente WaCapital Fácil"
  ],
  "easy_switch": [
   "Entrar en modo sencillo",
@@ -449,9 +449,9 @@ const rows={
   "A sua carteira, com mais clareza."
  ],
  "easy_page_portfolio_help": [
-  "Registra tus compras reales para ver cómo se distribuye tu inversión. WaStake no se conecta a tu bróker ni compra por ti.",
-  "Record actual purchases to see your investment allocation. WaStake does not connect to your broker or buy for you.",
-  "Registe compras reais para ver a distribuição. A WaStake não se liga ao corretor nem compra por si."
+  "Registra tus compras reales para ver cómo se distribuye tu inversión. WaCapital no se conecta a tu bróker ni compra por ti.",
+  "Record actual purchases to see your investment allocation. WaCapital does not connect to your broker or buy for you.",
+  "Registe compras reais para ver a distribuição. A WaCapital não se liga ao corretor nem compra por si."
  ],
  "easy_portfolio_step1": [
   "Elige el activo",
@@ -489,9 +489,9 @@ const rows={
   "Os avisos dependem das cotações disponíveis e podem atrasar-se. Não são ordens automáticas."
  ],
  "easy_footer": [
-  "WaStake Fácil · Beta educativa. Fuentes gratuitas con posible retraso. Los análisis no son recomendaciones personalizadas ni garantías.",
-  "WaStake Easy · Educational beta. Free sources may be delayed. Analysis is not personalized advice or a guarantee.",
-  "WaStake Fácil · Beta educativa. Fontes gratuitas podem ter atraso. As análises não são aconselhamento personalizado nem garantias."
+  "WaCapital Fácil · Beta educativa. Fuentes gratuitas con posible retraso. Los análisis no son recomendaciones personalizadas ni garantías.",
+  "WaCapital Easy · Educational beta. Free sources may be delayed. Analysis is not personalized advice or a guarantee.",
+  "WaCapital Fácil · Beta educativa. Fontes gratuitas podem ter atraso. As análises não são aconselhamento personalizado nem garantias."
  ],
  "easy_ai_hint": [
   "Pregúntale al gráfico, con palabras normales.",

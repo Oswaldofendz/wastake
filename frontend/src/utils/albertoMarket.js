@@ -14,7 +14,7 @@ export function marketQuestion(text, catalogue) {
   // Resolve a common Spanish rendering of NVIDIA only in a market question.
   const target = prefix && subject === 'envidia' ? 'nvda' : subject;
   if (prefix && /^(?:lo|la|eso|esto|that|it|isso|isto)$/.test(target)) return null;
-  if (!target || target.length > 80 || /^(?:mercados?|wastake|markets?)$/.test(target)) return null;
+  if (!target || target.length > 80 || /^(?:mercados?|wastake|wacapital|markets?)$/.test(target)) return null;
   if (!prefix && /^[a-z]{1,2}$/.test(target) && raw !== raw.toUpperCase()) return null;
   const matches = exactMarketMatches(target,catalogue);
   return prefix || matches.length ? {target, price:priceQuestion.test(query), matches} : null;

@@ -30,7 +30,7 @@ export async function getIntradayCandles(id,type,interval){
   if(type==='crypto'){try{result=await getExchangeCandles(id,interval);}catch{/* An exact Yahoo identity can cover assets not listed at these exchanges. */}}
   if(!result){
    const symbol=type==='crypto'?await resolveYahooCrypto(id):id;if(!symbol)throw new Error('No verified intraday identity');
-   const {data}=await axios.get(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}`,{params:{interval:info.yahoo,range:info.range,includePrePost:false},headers:{'User-Agent':'Mozilla/5.0 (WaStake)'},timeout:12000});
+   const {data}=await axios.get(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}`,{params:{interval:info.yahoo,range:info.range,includePrePost:false},headers:{'User-Agent':'Mozilla/5.0 (WaCapital)'},timeout:12000});
    const r=data.chart?.result?.[0],q=r?.indicators?.quote?.[0];if(!q)throw new Error('Intraday source unavailable');
    const session=['EQUITY','ETF','MUTUALFUND','INDEX'].includes(r.meta?.instrumentType);
    const raw=(r.timestamp??[]).map((time,i)=>({time,open:q.open?.[i],high:q.high?.[i],low:q.low?.[i],close:q.close?.[i],volume:q.volume?.[i]}));

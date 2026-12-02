@@ -1,16 +1,29 @@
 {
-  "name": "WaStake — Análisis de Mercados",
-  "short_name": "WaStake",
+  "name": "WaCapital — Análisis de Mercados",
+  "short_name": "WaCapital",
   "description": "Plataforma de análisis de mercados financieros: crypto, acciones, forex y más.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#09090a",
   "theme_color": "#09090a",
   "orientation": "portrait-primary",
-  "categories": ["finance", "productivity"],
+  "categories": [
+    "finance",
+    "productivity"
+  ],
   "icons": [
-    { "src": "/logo-icon.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/logo-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "/brand/wacapital-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/wacapital-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ],
   "lang": "es"
 }

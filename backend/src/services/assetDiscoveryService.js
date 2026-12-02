@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { CRYPTO_ASSETS, TRADITIONAL_ASSETS, getCryptoPrices } from './priceService.js';
 
-const headers = { 'User-Agent': 'Mozilla/5.0 (compatible; WaStake/1.0)', Accept: 'application/json' };
+const headers = { 'User-Agent': 'Mozilla/5.0 (compatible; WaCapital/1.0)', Accept: 'application/json' };
 const cache = new Map();
 const pending = new Map();
 async function cached(key, ttl, load) {
@@ -49,7 +49,7 @@ export async function discoverAssets(query) {
       if (seen.has(key)) return false;
       seen.add(key); return true;
     }).slice(0, 22);
-    return { results, partial: yahoo.status === 'rejected' || cg.status === 'rejected', sources: ['WaStake', 'Yahoo Finance', 'CoinGecko'] };
+    return { results, partial: yahoo.status === 'rejected' || cg.status === 'rejected', sources: ['WaCapital', 'Yahoo Finance', 'CoinGecko'] };
   });
 }
 

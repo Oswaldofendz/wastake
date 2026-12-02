@@ -25,7 +25,7 @@ import {studioCopy} from './studioCopy.js';
 const resources = {
   en: {
     translation: {
-      app_name: 'WaStake',
+      app_name: 'WaCapital',
       auth_required_note: 'This section requires an account. You can keep exploring markets without signing in.',
       auth_back_to_analysis: '← Back to market analysis',
       dashboard: 'Dashboard',
@@ -48,7 +48,7 @@ const resources = {
       markets_section_tabs: 'Market views',
       portfolio: 'Portfolio',
       dca_summary_title: 'DCA purchase log',
-      dca_summary_description: 'Log each completed purchase; WaStake does not connect to your broker or place recurring orders.',
+      dca_summary_description: 'Log each completed purchase; WaCapital does not connect to your broker or place recurring orders.',
       dca_logged_buys: 'purchases logged', dca_total_contributed: 'recorded cost',
       dca_register_purchase: 'Log DCA purchase', dca_modal_eyebrow: 'Manual contribution tracking',
       dca_modal_title: 'Log a completed DCA purchase',
@@ -197,7 +197,7 @@ const resources = {
       correlation_method: 'Pearson correlation · up to 90 shared closing dates',
       correlation_missing: '— means there is not enough shared price history to calculate a pair; it does not mean zero correlation.',
       macro_rates_sources: 'Official central-bank sources',
-      macro_rates_sources_note: 'WaStake is not currently verifying these policy rates automatically. Open the official source to confirm the latest decision.',
+      macro_rates_sources_note: 'WaCapital is not currently verifying these policy rates automatically. Open the official source to confirm the latest decision.',
       macro_rates_open_source: 'Open official source',
       calendar_unavailable: 'The calendar could not be loaded. Try refreshing, or check the selected period again later.',
       calendar_no_source_data: 'The data source returned no events for this period. That does not confirm that no events are scheduled.',
@@ -264,7 +264,7 @@ const resources = {
   },
   es: {
     translation: {
-      app_name: 'WaStake',
+      app_name: 'WaCapital',
       auth_required_note: 'Esta sección requiere una cuenta. Puedes seguir explorando los mercados sin iniciar sesión.',
       auth_back_to_analysis: '← Volver al análisis de mercado',
       dashboard: 'Panel',
@@ -287,7 +287,7 @@ const resources = {
       markets_section_tabs: 'Vistas de mercado',
       portfolio: 'Cartera',
       dca_summary_title: 'Registro de compras DCA',
-      dca_summary_description: 'Registra cada compra realizada; WaStake no se conecta a tu bróker ni ejecuta órdenes periódicas.',
+      dca_summary_description: 'Registra cada compra realizada; WaCapital no se conecta a tu bróker ni ejecuta órdenes periódicas.',
       dca_logged_buys: 'compras registradas', dca_total_contributed: 'coste registrado',
       dca_register_purchase: 'Registrar compra DCA', dca_modal_eyebrow: 'Seguimiento manual de aportes',
       dca_modal_title: 'Registrar una compra DCA realizada',
@@ -436,7 +436,7 @@ const resources = {
       correlation_method: 'Correlación de Pearson · hasta 90 cierres compartidos',
       correlation_missing: '— indica que falta historial de precios compartido para calcular el par; no significa correlación cero.',
       macro_rates_sources: 'Fuentes oficiales de bancos centrales',
-      macro_rates_sources_note: 'WaStake no verifica automáticamente estas tasas. Abre la fuente oficial para confirmar la decisión más reciente.',
+      macro_rates_sources_note: 'WaCapital no verifica automáticamente estas tasas. Abre la fuente oficial para confirmar la decisión más reciente.',
       macro_rates_open_source: 'Abrir fuente oficial',
       calendar_unavailable: 'No se pudo cargar el calendario. Inténtalo de nuevo o vuelve a consultar el período más tarde.',
       calendar_no_source_data: 'La fuente de datos no devolvió eventos para este período. Esto no confirma que no haya eventos programados.',
@@ -503,7 +503,7 @@ const resources = {
   },
   pt: {
     translation: {
-      app_name: 'WaStake',
+      app_name: 'WaCapital',
       auth_required_note: 'Esta secção requer uma conta. Pode continuar a explorar os mercados sem iniciar sessão.',
       auth_back_to_analysis: '← Voltar à análise de mercado',
       dashboard: 'Painel',
@@ -526,7 +526,7 @@ const resources = {
       markets_section_tabs: 'Vistas do mercado',
       portfolio: 'Carteira',
       dca_summary_title: 'Registo de compras DCA',
-      dca_summary_description: 'Regista cada compra realizada; a WaStake não se liga ao teu corretor nem executa ordens periódicas.',
+      dca_summary_description: 'Regista cada compra realizada; a WaCapital não se liga ao teu corretor nem executa ordens periódicas.',
       dca_logged_buys: 'compras registadas', dca_total_contributed: 'custo registado',
       dca_register_purchase: 'Registar compra DCA', dca_modal_eyebrow: 'Acompanhamento manual de aportes',
       dca_modal_title: 'Registar uma compra DCA realizada',
@@ -675,7 +675,7 @@ const resources = {
       correlation_method: 'Correlação de Pearson · até 90 fechos partilhados',
       correlation_missing: '— significa que não há histórico de preços partilhado suficiente para calcular o par; não significa correlação zero.',
       macro_rates_sources: 'Fontes oficiais dos bancos centrais',
-      macro_rates_sources_note: 'A WaStake não verifica automaticamente estas taxas. Abra a fonte oficial para confirmar a decisão mais recente.',
+      macro_rates_sources_note: 'A WaCapital não verifica automaticamente estas taxas. Abra a fonte oficial para confirmar a decisão mais recente.',
       macro_rates_open_source: 'Abrir fonte oficial',
       calendar_unavailable: 'Não foi possível carregar o calendário. Tente novamente ou consulte o período mais tarde.',
       calendar_no_source_data: 'A fonte de dados não devolveu eventos para este período. Isso não confirma que não existam eventos agendados.',

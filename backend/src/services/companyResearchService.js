@@ -3,7 +3,7 @@ import { createSingleFlight } from './singleFlight.js';
 import {getBulkStockQuotes} from './catalogueService.js';
 import { getSingleQuote } from './priceService.js';
 
-const headers={ 'User-Agent':'Mozilla/5.0 (compatible; WaStake/1.0)', Accept:'application/json' };
+const headers={ 'User-Agent':'Mozilla/5.0 (compatible; WaCapital/1.0)', Accept:'application/json' };
 const cache=new Map();
 const once=createSingleFlight();
 const annual={revenue:'TotalRevenue',earnings:'NetIncome',eps:'DilutedEPS',operatingIncome:'OperatingIncome',ebitda:'EBITDA',operatingCashFlow:'OperatingCashFlow',capex:'CapitalExpenditure'};

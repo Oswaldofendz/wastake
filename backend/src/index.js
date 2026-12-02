@@ -80,7 +80,7 @@ app.use('/api/wapulse',      apiLimiter, wapulseRouter);
 app.use('/api/carousel-img', carouselImgRouter);
 
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`WaStake backend running on port ${PORT}`);
+  console.log(`WaCapital backend running on port ${PORT}`);
   startAlertEngine();
   void warmNewsFeeds();
 });

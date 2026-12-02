@@ -5,7 +5,7 @@ import {newsPulseCopy} from '../i18n/newsPulseCopy.js';
 
 const icons = {stocks:'🏢', crypto:'₿', forex:'💱', commodities:'🛢️', bonds:'🏛️', indices:'📊', etfs:'🧺', asset:'🧭'};
 const colors = ['#f43f5e','#fb923c','#eab308','#84cc16','#14b8a6'];
-// Keep the global overview focused on WaStake's main asset classes. Other
+// Keep the global overview focused on WaCapital's main asset classes. Other
 // market assessments remain in the news data, without seven competing dials.
 const PRIMARY_MARKETS = ['stocks', 'crypto'];
 const point = (v, r = 78) => [100 - r * Math.cos(Math.PI * v), 98 - r * Math.sin(Math.PI * v)];
@@ -42,7 +42,7 @@ export function NewsPulse({articles = [], asset = false, windowHours = 24, check
   const emptyLabel = loading ? copy.loading : analyzing ? copy.reviewing : copy.empty;
   const emptyMessage = p => loading ? copy.loadingHelp : analyzing ? copy.reviewingHelp : p.available ? copy.emptyHelp : copy.noNews;
   return <section className="my-5 min-w-0 overflow-hidden rounded-2xl border border-teal-800/60 bg-gradient-to-br from-slate-900/70 via-slate-950/70 to-teal-950/35 p-4 sm:p-5" aria-label={asset?copy.asset:copy.title}>
-    <header><p className="text-[10px] font-semibold uppercase tracking-widest text-teal-300">🧭 NEWS PULSE · {asset?`WaStake · ${windowHours/24} d`:copy.window}</p><h2 className="mt-2 text-xl font-semibold">{asset?copy.asset:copy.title}</h2><p className="mt-2 max-w-3xl text-sm leading-6 text-slate-400">{asset?copy.intro:copy.focusIntro}</p></header>
+    <header><p className="text-[10px] font-semibold uppercase tracking-widest text-teal-300">🧭 NEWS PULSE · {asset?`WaCapital · ${windowHours/24} d`:copy.window}</p><h2 className="mt-2 text-xl font-semibold">{asset?copy.asset:copy.title}</h2><p className="mt-2 max-w-3xl text-sm leading-6 text-slate-400">{asset?copy.intro:copy.focusIntro}</p></header>
     <div className={`mt-4 grid gap-3 ${asset?'max-w-sm':'min-[480px]:grid-cols-2'}`}>
       {markets.map(market=>{const p=pulses[market], active=market===current;return <button type="button" key={market} aria-pressed={active} onClick={()=>setSelected(market)} className={`min-w-0 rounded-xl border p-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400 ${active?'border-teal-600 bg-teal-950/35':'border-slate-700/70 bg-slate-900/40 hover:border-slate-500'}`}>
         <h3 className="truncate text-sm font-semibold text-slate-200">{icons[market]} {copy[market]}</h3>

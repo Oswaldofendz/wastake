@@ -83,7 +83,7 @@ export default function Futures() {
 
   return <main className="futures-page">
     <header className="futures-hero">
-      <p className="futures-eyebrow"><span aria-hidden="true">⚡</span> WASTAKE · {t('fut_label')}</p>
+      <p className="futures-eyebrow"><span aria-hidden="true">⚡</span> WACAPITAL · {t('fut_label')}</p>
       <h1>{t('fut_title')}</h1><p>{t('fut_intro')}</p>
     </header>
     <section className="futures-panel futures-controls" aria-label={t('fut_label')}>

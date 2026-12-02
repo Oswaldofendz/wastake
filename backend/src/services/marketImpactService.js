@@ -71,7 +71,7 @@ export function extractFedDecision(html){
 // Factory keeps network and cache behaviour testable without credentials or seeded news.
 export function createMarketImpactService({fetchFeed,fetchStatement,now=Date.now,sources=SOURCES}={}){
   const parser=new Parser({timeout:7000}),getFeed=fetchFeed??(async source=>(await parser.parseURL(source.url)).items);
-  const getStatement=fetchStatement??(async url=>(await axios.get(url,{timeout:5000,maxContentLength:1_000_000,headers:{'User-Agent':'WaStake/1.0 (public market alerts)'}})).data);
+  const getStatement=fetchStatement??(async url=>(await axios.get(url,{timeout:5000,maxContentLength:1_000_000,headers:{'User-Agent':'WaCapital/1.0 (public market alerts)'}})).data);
   let cached=null,pending=null;
   const lastGood=new Map(),statements=new Map();
   return async function getAlerts(){

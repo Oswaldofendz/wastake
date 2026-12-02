@@ -1,4 +1,4 @@
-// Known industry classifications for the symbols supported by WaStake's free
+// Known industry classifications for the symbols supported by WaCapital's free
 // price feed. Unknown stocks are deliberately left unclassified.
 const STOCK_SECTORS = {
   AAPL: 'technology', MSFT: 'technology', NVDA: 'technology', AMD: 'technology',

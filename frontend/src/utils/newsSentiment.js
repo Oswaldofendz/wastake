@@ -1,4 +1,4 @@
-/** WaStake News Pulse v1. Editorial heuristic, not a price/return forecast. */
+/** WaCapital News Pulse v1. Editorial heuristic, not a price/return forecast. */
 export const NEWS_PULSE_VERSION = 'news-pulse-v1';
 export const NEWS_MARKETS = ['stocks', 'crypto', 'forex', 'commodities', 'bonds', 'indices', 'etfs'];
 const finite = value => typeof value === 'number' && Number.isFinite(value);

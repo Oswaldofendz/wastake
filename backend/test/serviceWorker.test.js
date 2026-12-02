@@ -7,7 +7,7 @@ const source=await fs.readFile(new URL('../../frontend/public/sw.js',import.meta
 function worker({cache=new Map(),offline=false}={}){
   const handlers={},deleted=[];let network=0;
   const context={URL,Response,self:{location:{origin:'https://wastake.test'},addEventListener:(name,handler)=>{handlers[name]=handler;},skipWaiting:()=>{},clients:{claim:()=>{}}},
-    caches:{keys:async()=>['wastake-v5','wastake-v6','another-app'],delete:async key=>{deleted.push(key);},match:async request=>cache.get(typeof request==='string'?request:new URL(request.url).pathname)?.clone(),open:async()=>({put:async()=>{},addAll:async()=>{}})},
+    caches:{keys:async()=>['wastake-v5','wastake-v6','wacapital-v0','wacapital-v1','another-app'],delete:async key=>{deleted.push(key);},match:async request=>cache.get(typeof request==='string'?request:new URL(request.url).pathname)?.clone(),open:async()=>({put:async()=>{},addAll:async()=>{}})},
     fetch:async()=>{network++;if(offline)throw new Error('offline');return new Response('fresh');}};
   vm.runInNewContext(source,context);
   return {handlers,deleted,network:()=>network,load(path,mode='cors'){
@@ -29,6 +29,6 @@ test('offline HTML fallback applies to navigation, never to scripts or manifests
   const w=worker({offline:true,cache:new Map([['/index.html',new Response('<html>offline</html>')]])});
   assert.equal(await(await w.load('/','navigate')).text(),'<html>offline</html>');assert.equal((await w.load('/manifest.json')).type,'error');
 });
-test('cache activation removes only old WaStake cache entries',async()=>{
-  const w=worker();let done;w.handlers.activate({waitUntil:p=>{done=p;}});await done;assert.deepEqual(w.deleted,['wastake-v5']);
+test('cache activation migrates both brand caches without removing other apps',async()=>{
+  const w=worker();let done;w.handlers.activate({waitUntil:p=>{done=p;}});await done;assert.deepEqual(w.deleted,['wastake-v5','wastake-v6','wacapital-v0']);
 });

@@ -1,3 +1,4 @@
+import { WaLogoFull } from './WaLogo.jsx';
 import { useState,useId } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -173,17 +174,7 @@ export function AuthModal({ onSignIn, onSignUp, onBackToAnalysis }) {
 
         {/* Logo + titulo */}
         <div className="text-center mb-8">
-          <img
-            src="/logo-completo.png"
-            alt="WaStake"
-            className="mx-auto mb-4"
-            style={{
-              height: '80px',
-              width: 'auto',
-              mixBlendMode: 'normal',
-              filter: 'none',
-            }}
-          />
+          <WaLogoFull height={112} className="mx-auto mb-4" />
           <p id="auth-page-title" className="text-sm" style={{ color: 'var(--text-muted)' }}>
             {t('audit_auth_title')}
           </p>

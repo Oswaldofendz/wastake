@@ -1,4 +1,4 @@
-const CACHE = 'wastake-v6';
+const CACHE = 'wacapital-v1';
 const PRECACHE = ['/', '/index.html'];
 
 // Instalación: pre-cachear el shell de la app
@@ -12,7 +12,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k.startsWith('wastake-')&&k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => (k.startsWith('wastake-')||k.startsWith('wacapital-'))&&k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -76,10 +76,10 @@ self.addEventListener('push', e => {
   if (!e.data) return;
   const data = e.data.json();
   e.waitUntil(
-    self.registration.showNotification(data.title ?? 'WaStake', {
+    self.registration.showNotification(data.title ?? 'WaCapital', {
       body:  data.body ?? '',
-      icon:  '/logo-icon.png',
-      badge: '/logo-icon.png',
+      icon:  '/brand/wacapital-192.png',
+      badge: '/brand/wacapital-192.png',
       data:  data,
     })
   );

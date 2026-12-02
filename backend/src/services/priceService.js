@@ -52,7 +52,7 @@ async function fetchCryptoComparePrices(ids) {
     const { data } = await axios.get('https://min-api.cryptocompare.com/data/pricemultifull', {
       params: { fsyms, tsyms: 'USD' },
       timeout: 8000,
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; WaStake/1.0)' },
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; WaCapital/1.0)' },
     });
 
     const raw = data.RAW ?? {};
@@ -218,7 +218,7 @@ async function fetchYahooPrices(symbols) {
           `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}`,
           {
             params: { interval: '1d', range: '5d' },
-            headers: { 'User-Agent': 'Mozilla/5.0 (compatible; WaStake/1.0)' },
+            headers: { 'User-Agent': 'Mozilla/5.0 (compatible; WaCapital/1.0)' },
             timeout: 8000,
           }
         );
@@ -430,7 +430,7 @@ export async function getTraditionalOHLCV(symbol) {
       `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}`,
       {
         params: { interval: '1d', range: '1y' },
-        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; WaStake/1.0)' },
+        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; WaCapital/1.0)' },
         timeout: 12000,
       }
     );

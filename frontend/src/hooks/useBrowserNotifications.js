@@ -36,14 +36,14 @@ export function useBrowserNotifications(triggered = []) {
 
       notifiedIds.current.add(id);
 
-      const title = `WaStake ⚡ ${alert.asset_id?.toUpperCase()}`;
+      const title = `WaCapital ⚡ ${alert.asset_id?.toUpperCase()}`;
       const body  = buildBody(alert);
 
       try {
         const n = new Notification(title, {
           body,
-          icon: '/logo-icon.png',
-          badge: '/logo-icon.png',
+          icon: '/brand/wacapital-192.png',
+          badge: '/brand/wacapital-192.png',
           tag: id,
           requireInteraction: false,
         });

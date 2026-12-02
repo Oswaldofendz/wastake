@@ -142,9 +142,9 @@ const rows={
   "Registe-se gratuitamente"
  ],
  "audit_auth_disclaimer": [
-  "WaStake no ofrece asesoramiento financiero. Comprueba las fuentes antes de decidir.",
-  "WaStake does not provide financial advice. Check sources before deciding.",
-  "A WaStake não presta aconselhamento financeiro. Verifique as fontes antes de decidir."
+  "WaCapital no ofrece asesoramiento financiero. Comprueba las fuentes antes de decidir.",
+  "WaCapital does not provide financial advice. Check sources before deciding.",
+  "A WaCapital não presta aconselhamento financeiro. Verifique as fontes antes de decidir."
  ],
  "audit_auth_or": [
   "o",

@@ -87,7 +87,7 @@ async function fetchArticleText(article) {
       maxBodyLength: 1_000_000,
       maxRedirects: 0,
       responseType: 'text',
-      headers: { 'User-Agent': 'WaStake/1.0 (public news analysis; contact via project repository)', Accept: 'text/html' },
+      headers: { 'User-Agent': 'WaCapital/1.0 (public news analysis; contact via project repository)', Accept: 'text/html' },
       validateStatus: status => status >= 200 && status < 300,
     });
     const html = String(response.data ?? '');

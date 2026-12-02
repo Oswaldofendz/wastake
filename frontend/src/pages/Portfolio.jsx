@@ -82,7 +82,7 @@ function exportPortfolioCSV(positions, totalValue, totalPnl, totalPnlPct) {
     .join('\n');
   const a = Object.assign(document.createElement('a'), {
     href: URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' })),
-    download: `wastake-portfolio-${new Date().toISOString().slice(0, 10)}.csv`,
+    download: `wacapital-portfolio-${new Date().toISOString().slice(0, 10)}.csv`,
   });
   a.click();
   URL.revokeObjectURL(a.href);
