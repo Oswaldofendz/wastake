@@ -1,4 +1,12 @@
 const rows={
+ data_unavailable:['No se pueden actualizar los datos ahora. Puedes reintentarlo en unos minutos.','Data cannot be refreshed right now. You can try again in a few minutes.','Não é possível atualizar os dados agora. Podes tentar novamente dentro de alguns minutos.'],
+ data_verification:['El servicio de datos solicita una verificación temporal. Prueba de nuevo en unos minutos.','The data service requires temporary verification. Try again in a few minutes.','O serviço de dados pede uma verificação temporária. Tenta novamente dentro de alguns minutos.'],
+ data_retained:['Se conservan los últimos datos recibidos y sus fechas originales.','The last received data and their original dates are retained.','Os últimos dados recebidos e as datas originais são mantidos.'],
+ data_retry:['Reintentar','Retry','Tentar novamente'],
+ data_retrying:['Consultando…','Checking…','A consultar…'],
+ data_retry_news:['Reintentar noticias','Retry news','Tentar notícias novamente'],
+ data_retry_calendar:['Reintentar calendario','Retry calendar','Tentar calendário novamente'],
+ data_retry_ticker:['Reintentar franja de noticias','Retry news ticker','Tentar faixa de notícias novamente'],
  home_news_scope:['Últimas 24 horas · empresas, cripto y economía · actualización cada minuto','Last 24 hours · companies, crypto and the economy · refreshed every minute','Últimas 24 horas · empresas, cripto e economia · atualização a cada minuto'],
  home_news_filter:['Filtrar noticias por tema','Filter news by topic','Filtrar notícias por tema'],
  home_news_group_all:['Todas','All','Todas'],

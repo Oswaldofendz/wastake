@@ -6,6 +6,7 @@ import {MarketLeaders} from '../components/MarketLeaders.jsx';
 import {HomePulse} from '../components/HomePulse.jsx';
 import {HomeAssistant} from '../components/HomeAssistant.jsx';
 import {MarketImpactAlert} from '../components/MarketImpactAlert.jsx';
+import {DataRecoveryNotice} from '../components/DataRecoveryNotice.jsx';
 import {useAssetRoute} from '../hooks/useAssetRoute.js';
 import {useNewsTitles} from '../hooks/useNewsTitles.js';
 import {useHomeQuotes} from '../hooks/useHomeQuotes.js';
@@ -30,24 +31,25 @@ function homeCalendarLink() {
 function HomeContext({calendarLink}) {
   const {t,i18n}=useTranslation(),lang=i18n.language.split('-')[0];
   const [newsGroup,setNewsGroup]=useState('all'),[expandedNews,setExpandedNews]=useState(false);
+  const [newsAttempt,setNewsAttempt]=useState(0),[calendarAttempt,setCalendarAttempt]=useState(0);
   const [news,setNews]=useState(()=>cachedPublicNews({id:'global'},'market',lang)),[calendar,setCalendar]=useState(null),[newsError,setNewsError]=useState(false),[calendarError,setCalendarError]=useState(false),[newsLoading,setNewsLoading]=useState(true),[calendarLoading,setCalendarLoading]=useState(true);
   useEffect(()=>{
     let active=true,running=false;
     setNews(cachedPublicNews({id:'global'},'market',lang));setNewsError(false);setNewsLoading(true);
     const read=async()=>{
-      if(running||document.visibilityState==='hidden')return;running=true;
-      try{const result=await fetchGlobalNews(lang,'headlines');if(active){setNews(previous=>result.sourceStatus==='unavailable'&&!result.news?.length?previous:result);setNewsError(result.sourceStatus==='unavailable');}}
-      catch{if(active)setNewsError(true);}finally{running=false;if(active)setNewsLoading(false);}
+      if(running||document.visibilityState==='hidden')return;running=true;setNewsLoading(true);
+      try{const result=await fetchGlobalNews(lang,'headlines');if(active){setNews(previous=>result.sourceStatus==='unavailable'&&!result.news?.length?previous:result);setNewsError(result.sourceStatus==='unavailable'?{code:'API_SOURCE_UNAVAILABLE'}:false);}}
+      catch(error){if(active)setNewsError(error);}finally{running=false;if(active)setNewsLoading(false);}
     };
     void read();const timer=setInterval(read,60000),visible=()=>{if(document.visibilityState==='visible')void read();};document.addEventListener('visibilitychange',visible);
     return()=>{active=false;clearInterval(timer);document.removeEventListener('visibilitychange',visible);};
-  },[lang]);
+  },[lang,newsAttempt]);
   useEffect(()=>{
     let active=true,running=false;
-    const read=async()=>{if(running||document.visibilityState==='hidden')return;running=true;try{const result=await fetchCalendar();if(active){setCalendar(result);setCalendarError(false);}}catch{if(active)setCalendarError(true);}finally{running=false;if(active)setCalendarLoading(false);}};
+    const read=async()=>{if(running||document.visibilityState==='hidden')return;running=true;setCalendarLoading(true);try{const result=await fetchCalendar();if(active){setCalendar(result);setCalendarError(false);}}catch(error){if(active)setCalendarError(error);}finally{running=false;if(active)setCalendarLoading(false);}};
     void read();const timer=setInterval(read,300000),visible=()=>{if(document.visibilityState==='visible')void read();};document.addEventListener('visibilitychange',visible);
     return()=>{active=false;clearInterval(timer);document.removeEventListener('visibilitychange',visible);};
-  },[]);
+  },[calendarAttempt]);
   const candidates=homeStories(news?.news??[],Date.now(),[],24,newsGroup),articles=candidates.slice(0,expandedNews?12:6),titleFor=useNewsTitles(articles,lang,12),events=nextCalendarEvents(Array.isArray(calendar)?calendar:calendar?.events??[]);
   const date=value=>stamp(value)?.toLocaleString(i18n.language,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})??'—';
   const fallback=calendar?.source==='fallback';
@@ -58,7 +60,7 @@ function HomeContext({calendarLink}) {
       {['all','stock','crypto','macro','markets'].map(key=><button key={key} type="button" aria-pressed={newsGroup===key} aria-controls="home-news-feed" onClick={()=>{setNewsGroup(key);setExpandedNews(false);}}>{t('home_news_group_'+key)}</button>)}
     </div>
     <div className="home-context-grid"><div><div id="home-news-feed" className="home-news-list" aria-live="polite" aria-busy={newsLoading}>
-      {newsError&&<p className="home-notice" role="status">{t('home_news_error')}</p>}
+      {newsError&&<DataRecoveryNotice error={newsError} hasData={articles.length>0} loading={newsLoading} onRetry={()=>setNewsAttempt(value=>value+1)} retryLabel="data_retry_news"/>}
       {!articles.length&&!newsError&&<p className="home-empty" role="status">{t(newsLoading?'loading':'home_news_empty')}</p>}
       {articles.map(article=><article className="home-story" data-news-group={homeStoryGroup(article)} key={article.link}>
         <p className="home-story-meta"><span className="home-chip">{t('home_news_group_'+homeStoryGroup(article))}</span><span translate="no">{article.source}</span><time dateTime={article.pubDate}>{date(article.pubDate)}</time></p>
@@ -67,7 +69,7 @@ function HomeContext({calendarLink}) {
         {article.analysisProvider&&article.summary?<p className="home-story-summary">{article.summary}</p>:<p className="home-caption">{t('home_news_preliminary')}</p>}
       </article>)}
     </div>{candidates.length>6&&<button type="button" className="home-news-more" aria-expanded={expandedNews} aria-controls="home-news-feed" onClick={()=>setExpandedNews(value=>!value)}>{t(expandedNews?'home_news_less':'home_news_more')} {expandedNews?'↑':'↓'}</button>}</div><aside className="home-agenda" aria-label={t('home_agenda')}><span className="home-agenda-icon" aria-hidden="true">📅</span><h3>{t('home_agenda')}</h3>
-      {calendarError&&<p role="status" className="home-notice">{t('home_agenda_error')}</p>}
+      {calendarError&&<DataRecoveryNotice error={calendarError} hasData={events.length>0} loading={calendarLoading} onRetry={()=>setCalendarAttempt(value=>value+1)} retryLabel="data_retry_calendar"/>}
       {fallback&&<p className="home-caption">{t('home_calendar_reference')}</p>}
       {!events.length&&!calendarError&&<p role="status" className="home-caption">{t(calendarLoading?'loading':'home_agenda_empty')}</p>}
       {events.map(event=><article key={`${event.titleKey??event.title}:${event.scheduledAt??event.date}`}><time dateTime={event.scheduledAt??event.date}>{event.scheduledAt?date(event.scheduledAt):new Date(event.date+'T12:00:00').toLocaleDateString(i18n.language,{day:'numeric',month:'long'})}</time><h4>{calendarTitle(event,t,i18n.language)}</h4><p className="home-caption">{event.currency} · {!event.scheduledAt?t('home_event_date_only'):Intl.DateTimeFormat().resolvedOptions().timeZone}</p>{safeSource(event.sourceUrl)&&<a className="home-text-link" href={safeSource(event.sourceUrl)} target="_blank" rel="noopener noreferrer">{t('home_event_source')} ↗</a>}</article>)}

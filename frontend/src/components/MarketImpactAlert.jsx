@@ -4,10 +4,12 @@ import {fetchMarketImpactAlerts} from '../services/api.js';
 import {useNewsTitles} from '../hooks/useNewsTitles.js';
 import {visibleMarketAlerts,tickerMarketAlerts,tickerDuration} from '../utils/marketImpact.js';
 import {homeBreakingAlerts,homeStoryGroup} from '../utils/homeDiscovery.js';
+import {DataRecoveryNotice} from './DataRecoveryNotice.jsx';
 
 export function MarketImpactAlert({hideWhenEmpty=false,home=false,onAlertsChange}) {
   const {t,i18n}=useTranslation();
   const [data,setData]=useState(null),[error,setError]=useState(false),[clock,setClock]=useState(Date.now);
+  const [loading,setLoading]=useState(false),[attempt,setAttempt]=useState(0);
   const [paused,setPaused]=useState(false),[distance,setDistance]=useState(1640);
   const sequenceRef=useRef(null);
   useEffect(()=>{
@@ -15,19 +17,19 @@ export function MarketImpactAlert({hideWhenEmpty=false,home=false,onAlertsChange
     const controller=new AbortController();
     const read=async()=>{
       if(running||document.visibilityState==='hidden')return;
-      running=true;setClock(Date.now());
+      running=true;setClock(Date.now());setLoading(true);
       try {
         const result=await fetchMarketImpactAlerts(controller.signal);
         if(alive){setData(result);setError(false);}
-      } catch {if(alive)setError(true);}
-      finally {running=false;if(alive)setClock(Date.now());}
+      } catch(error) {if(alive)setError(error);}
+      finally {running=false;if(alive){setClock(Date.now());setLoading(false);}}
     };
     const visible=()=>{if(document.visibilityState==='visible')void read();};
     void read();
     const timer=setInterval(read,60_000);
     document.addEventListener('visibilitychange',visible);
     return()=>{alive=false;controller.abort();clearInterval(timer);document.removeEventListener('visibilitychange',visible);};
-  },[]);
+  },[attempt]);
   const available=visibleMarketAlerts(data,[],clock);
   const candidates=home?available.filter(homeStoryGroup):hideWhenEmpty?homeBreakingAlerts(available,clock):available;
   const alerts=tickerMarketAlerts(candidates),partial=error||data?.status==='partial'||data?.status==='unavailable';
@@ -56,7 +58,7 @@ export function MarketImpactAlert({hideWhenEmpty=false,home=false,onAlertsChange
   };
   const status=t(!data?(error?'impact_unknown':'impact_loading'):available.length?'impact_hidden':partial?'impact_unknown':'impact_empty');
   const headline=item=><><strong>{title(item)}</strong><span className="ticker-source" translate="no">{item.source}</span><time dateTime={item.publishedAt}>{date(item.publishedAt)}</time><span className="ticker-separator" aria-hidden="true">✦</span></>;
-  if(hideWhenEmpty&&!alerts.length)return null;
+  if(hideWhenEmpty&&!alerts.length&&!error)return null;
   return <>
     <section className={`impact-ticker ${alerts.length?'has-news':''}`} aria-label={t('impact_title')}>
       <a className="impact-ticker-label" href={detailsLink} title={t('world_full')}><span aria-hidden="true">🗞️</span> {t(home?'impact_ticker_market':'impact_ticker_title')}</a>
@@ -71,6 +73,7 @@ export function MarketImpactAlert({hideWhenEmpty=false,home=false,onAlertsChange
       {partial&&<span title={t('impact_partial')} className="ticker-warning" role="status">⚠</span>}
       {alerts.length>0&&<button type="button" onClick={()=>setPaused(value=>!value)} aria-label={t(paused?'impact_resume':'impact_pause')} title={t(paused?'impact_resume':'impact_pause')} aria-pressed={paused}>{paused?'▶':'Ⅱ'}</button>}
     </section>
+    {error&&<DataRecoveryNotice error={error} hasData={alerts.length>0} loading={loading} onRetry={()=>setAttempt(value=>value+1)} retryLabel="data_retry_ticker"/>}
     <p className="sr-only" aria-live="polite">{alerts.map(title).join('. ')}</p>
   </>;
 }

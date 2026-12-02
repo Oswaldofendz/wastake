@@ -263,6 +263,12 @@ html.light .market-impact .text-sky-200 { color: #075985; }
 .impact-ticker-sequence strong{font-weight:650;color:#fff}.impact-ticker button{flex:none;min-width:36px;min-height:40px;color:#cbd5e1;border-radius:5px}
 .impact-ticker button:hover{background:#ffffff15}.impact-ticker-track.is-paused{animation-play-state:paused}
 .ticker-status{font-size:11px;color:var(--text-secondary)}.ticker-warning{color:#fbbf24}
+.data-recovery-notice{display:flex;align-items:flex-start;gap:9px;flex-wrap:wrap;padding:12px;margin:10px 0;border:1px solid #b98a46;border-radius:10px;background:#d78c1514;color:var(--text-primary);font-size:12px;line-height:1.55}
+.data-recovery-notice>div{flex:1;min-width:140px}.data-recovery-notice>span{color:#e7ad50}
+.data-recovery-retained{color:var(--text-secondary);font-size:11px;margin-top:4px}
+.data-recovery-notice button{min-height:44px;padding:7px 12px;border:1px solid #b98a46;border-radius:8px;white-space:normal;font-weight:650}
+.data-recovery-notice button:disabled{opacity:.6;cursor:wait}
+.home-news-list>.data-recovery-notice{grid-column:1/-1;margin:10px}
 @keyframes market-news-crawl{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--ticker-distance,1640px)))}}
 .impact-ticker-window:has(a:focus-visible) .impact-ticker-track{animation:none}
 .impact-ticker-window:has(a:focus-visible){overflow-x:auto}

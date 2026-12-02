@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { fetchCalendar } from '../services/api.js';
+import {DataRecoveryNotice} from './DataRecoveryNotice.jsx';
 import { localCalendarEvent, localDayKey, calendarTitle, compareEconomicValues, classifyEconomicEvent } from '../utils/calendar.js';
 
 // ── Helpers ────────────────────────────────────────────────────
@@ -149,10 +150,8 @@ export function EconomicCalendar() {
           setSource(data.source ?? null);
           setFetchedAt(data.fetchedAt ?? null);
         }
-      } catch {
-        setEvents([]);
-        setSource(null);
-        setError(true);
+      } catch(error) {
+        setError(error);
       } finally {
         setLoading(false);
       }
@@ -241,8 +240,9 @@ export function EconomicCalendar() {
       </div>
 
       {/* Body */}
+      {error&&<div className="px-4"><DataRecoveryNotice error={error} hasData={events.length>0} loading={loading} onRetry={load} retryLabel="data_retry_calendar"/></div>}
       <div className="max-h-[520px] overflow-y-auto">
-        {loading ? (
+        {loading&&!events.length ? (
           <Skeleton />
         ) : Object.keys(grouped).length === 0 ? (
           <div className="px-4 py-8 text-center space-y-2" role={error ? 'alert' : 'status'}>

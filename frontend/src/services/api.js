@@ -1,5 +1,6 @@
 import {rememberPublicNews} from '../utils/publicNewsCache.js';
 import { ANALYSIS_DAYS } from '../utils/marketConventions.js';
+import {readApiJson} from '../utils/apiResponse.js';
 export const fetchOpportunities=()=>get('/api/market/opportunities',45000);
 export const fetchMarketImpactAlerts=signal=>get('/api/market/impact-alerts',65000,signal);
 const BASE = import.meta.env.VITE_API_URL ?? '';
@@ -19,11 +20,15 @@ async function postQuestion(path,body,signal){
   finally{clearTimeout(timeout);signal?.removeEventListener('abort',cancel);}
 }
 
-function timeoutMessage() {
+function requestLanguage() {
   let language = 'en';
   try {
     language = (localStorage.getItem('i18nextLng') || navigator.language || 'en').split('-')[0];
   } catch { /* use English if browser language storage is unavailable */ }
+  return language;
+}
+function timeoutMessage() {
+  const language=requestLanguage();
   if (language === 'es') return 'La solicitud tardó demasiado. Inténtalo de nuevo.';
   if (language === 'pt') return 'A solicitação demorou demasiado. Tente novamente.';
   return 'The request timed out. Please try again.';
@@ -37,14 +42,11 @@ async function get(path, timeoutMs = 20_000, signal) {
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(`${BASE}${path}`, { signal: controller.signal });
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.error ?? `HTTP ${res.status}`);
-    }
-    return await res.json();
+    return await readApiJson(res);
   } catch (err) {
     if (signal?.aborted) throw new DOMException('Request cancelled', 'AbortError');
     if (controller.signal.aborted) throw new Error(timeoutMessage());
+    if(['API_VERIFICATION_REQUIRED','API_INVALID_RESPONSE'].includes(err.code))err.message=({es:'No se pueden actualizar los datos ahora. Reinténtalo en unos minutos.',pt:'Não é possível atualizar os dados agora. Tenta novamente dentro de alguns minutos.',en:'Data cannot be refreshed right now. Try again in a few minutes.'})[requestLanguage()]??'Data is temporarily unavailable.';
     throw err;
   } finally {
     clearTimeout(timeout);
